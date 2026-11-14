@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamLens 4DX • Visual Scam & Fake Message Shield</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body class="theme-4dx">
+  <!-- 3D Three.js WebGL Interactive Particle Background -->
+  <canvas id="webgl-canvas"></canvas>
+  <div class="vignette-overlay"></div>
+
+  <div class="viewport-wrapper">
+    <!-- Sleek Minimal Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-shield-3d">
+          <span class="shield-glyph">🛡️</span>
+          <div class="shield-pulse"></div>
+        </div>
+        <div>
+          <div class="brand-line">
+            <h1>ScamLens <span class="badge-4dx">4DX</span></h1>
+            <span class="badge-hindi">जनरक्षक</span>
+          </div>
+          <p class="tagline">Visual Scam & UPI Fraud Shield for Indian Families</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-pill clock-pill">
+          <span class="status-dot live-pulse"></span>
+          <span id="headerLiveTime">LIVE IST</span>
+        </div>
+        <div class="status-pill">
+          <span>🔒 100% On-Device AI • Sovereign Privacy</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Visual Scenario Selector Bar -->
+    <nav class="scenarios-bar">
+      <span class="scenarios-label">CHOOSE ATTACK SCENARIO:</span>
+      <div class="scenarios-pills" id="scenarioPills">
+        <button class="pill-card active" data-preset="bijli">
+          <span class="pill-icon">⚡</span>
+          <span class="pill-title">Bijli Cutoff SMS</span>
+        </button>
+        <button class="pill-card" data-preset="kyc">
+          <span class="pill-icon">🏦</span>
+          <span class="pill-title">Bank KYC Trap</span>
+        </button>
+        <button class="pill-card" data-preset="arrest">
+          <span class="pill-icon">👮</span>
+          <span class="pill-title">Digital Arrest</span>
+        </button>
+        <button class="pill-card" data-preset="upi">
+          <span class="pill-icon">💸</span>
+          <span class="pill-title">UPI "Scan to Receive"</span>
+        </button>
+        <button class="pill-card clean" data-preset="clean">
+          <span class="pill-icon">✅</span>
+          <span class="pill-title">Safe Message</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Visual 2-Column Split Console -->
+    <main class="console-stage">
+      <!-- LEFT: Realistic Smartphone Phone Screen Preview -->
+      <section class="phone-column">
+        <div class="phone-chassis tilt-element" id="phoneChassis">
+          <!-- Phone Speaker Notch -->
+          <div class="phone-island">
+            <span class="island-camera"></span>
+          </div>
+
+          <!-- Phone Header -->
+          <div class="phone-top-bar">
+            <div class="sender-info">
+              <div class="sender-avatar" id="senderAvatar">⚡</div>
+              <div>
+                <div class="sender-name" id="senderName">Unknown / Fake Discom</div>
+                <div class="sender-id" id="senderPhone">+91 98765 43210</div>
+              </div>
+            </div>
+            <div class="phone-time" id="phoneLiveTime">11:07 PM</div>
+          </div>
+
+          <!-- Phone Screen Body -->
+          <div class="phone-screen-body">
+            <div class="message-bubble danger" id="messageBubble">
+              <div class="bubble-header">
+                <span class="msg-app-badge" id="appBadge">📩 SMS ALERT</span>
+                <div class="bubble-actions">
+                  <input type="file" id="fileInput" accept="image/*" style="display:none">
+                  <button class="btn-micro-shot" id="btnUploadShot" title="Upload screenshot of SMS / WhatsApp">
+                    <span>📷</span> Scan Image
+                  </button>
+                  <span class="msg-timestamp" id="bubbleLiveTime">Just now</span>
+                </div>
+              </div>
+              <textarea id="messageInput" spellcheck="false" placeholder="Paste any suspicious SMS, WhatsApp message, or link here..."></textarea>
+            </div>
+
+            <!-- Big Slamming Stamp (Animates on scan) -->
+            <div class="visual-stamp danger" id="visualStamp">
+              <span>🚨 SCAM DETECTED</span>
+            </div>
+          </div>
+
+          <!-- Phone Bottom Action -->
+          <div class="phone-footer">
+            <button class="btn-scan-main" id="btnAnalyze">
+              <span>SCAN MESSAGE WITH 4DX SHIELD</span>
+              <span class="scan-glow"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Visual 4DX Holographic Diagnostic Deck -->
+      <section class="diagnostic-column">
+        <div class="diagnostic-card tilt-element">
+          <!-- Top Speedometer Dial & Verdict -->
+          <div class="speedometer-deck">
+            <!-- Circular Animated Gauge -->
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 120 120">
+                <circle class="gauge-track" cx="60" cy="60" r="50"></circle>
+                <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-number" id="riskNumber">98</span><span class="gauge-percent">%</span>
+                <span class="gauge-sub">RISK LEVEL</span>
+              </div>
+            </div>
+
+            <!-- Verdict Badge & Headline -->
+            <div class="verdict-summary">
+              <div class="badge-verdict danger" id="verdictBadge">🚨 CRITICAL DANGER</div>
+              <h2 id="verdictTitle">Fake Electricity Cutoff</h2>
+              <p id="verdictSummary">Scammers are posing as electricity officers to trigger panic and steal money.</p>
+            </div>
+          </div>
+
+          <!-- Vernacular Voice Audio Deck (Big & Visual) -->
+          <div class="audio-deck">
+            <div class="audio-deck-header">
+              <span class="audio-deck-title">🔊 SPOKEN AUDIO ADVISORY (VERNACULAR SHIELD):</span>
+              <!-- Equalizer Wave -->
+              <div class="audio-bars" id="audioEqualizer">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="voice-buttons-grid">
+              <button class="btn-voice-card hindi" id="btnVoiceHindi">
+                <span class="voice-avatar">🗣️</span>
+                <div class="voice-meta">
+                  <strong>सुनिए हिंदी में</strong>
+                  <span>Spoken Hindi Warning</span>
+                </div>
+              </button>
+              <button class="btn-voice-card english" id="btnVoiceEnglish">
+                <span class="voice-avatar">🗣️</span>
+                <div class="voice-meta">
+                  <strong>Listen in English</strong>
+                  <span>Clear Voice Guidance</span>
+                </div>
+              </button>
+              <button class="btn-voice-card stop" id="btnVoiceStop" style="display: none;">
+                <span class="voice-avatar">⏹️</span>
+                <div class="voice-meta">
+                  <strong>Stop Audio</strong>
+                  <span>Mute Speech</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Red Flag Cards (Pictorial, not long text) -->
+          <div class="flags-deck">
+            <span class="section-label">VISUAL FRAUD SIGNALS:</span>
+            <div class="flags-grid" id="flagsGrid">
+              <!-- Dynamically populated visual icon cards -->
+            </div>
+          </div>
+
+          <!-- Bottom Action Cards -->
+          <div class="action-footer-deck">
+            <div class="action-text-box">
+              <span class="action-tag">RECOMMENDED CITIZEN DEFENSE:</span>
+              <p id="actionAdvice">Do not call. Real discoms never threaten cutoff from private mobile numbers.</p>
+            </div>
+            <div class="action-buttons-group">
+              <a id="btnShareWhatsApp" target="_blank" class="btn-action whatsapp">
+                <span>📲</span> Share to Family WhatsApp
+              </a>
+              <button class="btn-action report" id="btnCopyReport">
+                <span>📋</span> Copy 1930 Draft
+              </button>
+              <a href="tel:1930" class="btn-action dial">
+                <span>📞</span> Dial 1930
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
