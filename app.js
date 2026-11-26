@@ -1,4 +1,100 @@
 /**
+ * ══════════════════════════════════════════════════════════════════
+ * APPLICATION: Bhavya's AI Sentinel (app.js)
+ * ARCHITECTURE: Bhavya's Multi-Agent Ecosystem Standard
+ *
+ * 📋 MASTER TABLE OF CONTENTS:
+ * 📍 [SECTION 1] - DOM ELEMENT BINDINGS & SECURITY AUDIT CONFIG
+ *    👉 Vulnerability scanner bindings, threat meters, and policy rule list
+ *
+ * 📍 [SECTION 2] - SECURITY RULESET & CVE SIGNATURE REGISTRY
+ *    👉 OWASP Top 10, prompt injection signatures, and secret leak detectors
+ *
+ * 📍 [SECTION 3] - GLOBAL ECOSYSTEM KEY BRIDGE & SCANNER ENGINES
+ *    👉 Universal key manager for LLM-assisted vulnerability assessment
+ *
+ * 📍 [SECTION 4] - PAYLOAD INSPECTOR & PROMPT INJECTION SHIELD
+ *    👉 Heuristic token analyzer, canary word detector, and leak sanitizer
+ *
+ * 📍 [SECTION 5] - AUDIT REPORT GENERATOR & EXPORT PIPELINE
+ *    👉 Security scorecard compiler, threat mitigation advisor, and JSON exporter
+ *
+ * 📍 [SECTION 6] - UI EVENT LISTENERS, SHORTCUTS & AUDIT CONTROLS
+ *    👉 Scan execution, Ctrl+Enter run shortcut, Esc stop, and report filters
+ *
+ * ══════════════════════════════════════════════════════════════════
+ */
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL ECOSYSTEM KEY BRIDGE (Pillar 1: Single Source of Truth)
+// Resolves API keys across all 24 apps seamlessly from localStorage
+// ══════════════════════════════════════════════════════════════════
+function getGlobalApiKey(provider) {
+  if (!provider) return '';
+  const p = provider.toLowerCase().trim();
+  const direct = localStorage.getItem('bhavya_global_' + p + '_key');
+  if (direct) return direct;
+  if (p === 'gemini' || p === 'google') {
+    return localStorage.getItem('bhavya_ai_gemini_key') || localStorage.getItem('bhavya_gemini_key') || localStorage.getItem('tutor_gemini_key') || '';
+  }
+  if (p === 'groq') {
+    return localStorage.getItem('bhavya_ai_groq_key') || localStorage.getItem('bhavya_groq_key') || localStorage.getItem('tutor_groq_key') || '';
+  }
+  if (p === 'openrouter') {
+    return localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('bhavya_openrouter_key') || localStorage.getItem('tutor_openrouter_key') || '';
+  }
+  if (p === 'openai') {
+    return localStorage.getItem('bhavya_ai_openai_key') || localStorage.getItem('bhavya_openai_key') || localStorage.getItem('tutor_openai_key') || '';
+  }
+  if (p === 'anthropic') {
+    return localStorage.getItem('bhavya_ai_anthropic_key') || localStorage.getItem('tutor_anthropic_key') || '';
+  }
+  return localStorage.getItem('tutor_' + p + '_key') || '';
+}
+
+
+// ══════════════════════════════════════════════════════════════════
+// UNIVERSAL PRODUCTIVITY SHORTCUTS & SESSION PRESERVATION
+// Features: Ctrl+Enter (Execute), Esc (Stop/Dismiss), Draft Auto-Save
+// ══════════════════════════════════════════════════════════════════
+(function initEcosystemProductivity() {
+  if (typeof window === 'undefined') return;
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Auto-Draft Restore & Persistence
+    const draftKey = 'bhavya_draft_ai_sentinel';
+    const inputEl = document.getElementById('sentinelInput') || document.querySelector('textarea, input[type="text"]');
+    if (inputEl) {
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft && !inputEl.value) {
+        inputEl.value = savedDraft;
+      }
+      inputEl.addEventListener('input', () => {
+        localStorage.setItem(draftKey, inputEl.value);
+      });
+    }
+
+    // 2. Universal Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      // Ctrl+Enter or Cmd+Enter to execute primary action
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const btn = document.getElementById('btnRunSecurityScan') || document.querySelector('.btn-primary, button[type="submit"]');
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          btn.click();
+        }
+      }
+      // Escape to close active modals
+      if (e.key === 'Escape') {
+        const closeBtn = document.querySelector('.modal.active .close, .modal-close, [data-dismiss="modal"]');
+        if (closeBtn) closeBtn.click();
+      }
+    });
+  });
+})();
+
+
+/**
  * SCAMLENS 4DX • VISUAL CINEMATIC & SMARTPHONE MOCKUP ENGINE
  * Low-Text, High-Visual, 4DX Animations & Vernacular Audio Guidance
  */
