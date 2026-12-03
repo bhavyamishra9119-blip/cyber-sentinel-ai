@@ -5,7 +5,7 @@
 
 (function () {
   const PROVIDERS = [
-    { name: 'Groq Cloud (LPU)', model: 'llama-3.3-70b-versatile', rpm: 30, tpm: '6,000', ping: '12ms', status: 'optimal', headroom: '94%' },
+    { name: 'Groq Cloud (LPU)', model: 'openai/gpt-oss-120b', rpm: 30, tpm: '6,000', ping: '12ms', status: 'optimal', headroom: '94%' },
     { name: 'Google Gemini', model: 'gemini-2.5-flash', rpm: 15, tpm: '1,000,000', ping: '45ms', status: 'optimal', headroom: '98%' },
     { name: 'OpenRouter Frontier', model: 'deepseek-r1:free', rpm: 20, tpm: '40,000', ping: '88ms', status: 'optimal', headroom: '87%' },
     { name: 'Pollinations AI', model: 'openai-gpt4o-mini', rpm: 60, tpm: '120,000', ping: '32ms', status: 'optimal', headroom: '99%' },
